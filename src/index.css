@@ -1,0 +1,251 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
+    --font-sans: 'DM Sans', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  }
+
+  html,
+  body {
+    background-color: #101014;
+    color: #f4f4f5;
+    font-family: var(--font-sans);
+    overscroll-behavior: none;
+    touch-action: manipulation;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono-tabular {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@keyframes dome-pulse {
+  0%, 100% {
+    box-shadow:
+      0 14px 0 #8a0f0f,
+      0 22px 45px rgba(255, 48, 48, 0.42),
+      inset 0 6px 14px rgba(255, 255, 255, 0.35),
+      inset 0 -10px 20px rgba(100, 0, 0, 0.65);
+  }
+  50% {
+    box-shadow:
+      0 14px 0 #8a0f0f,
+      0 26px 65px rgba(255, 48, 48, 0.68),
+      inset 0 6px 18px rgba(255, 255, 255, 0.42),
+      inset 0 -10px 20px rgba(100, 0, 0, 0.65);
+  }
+}
+
+@keyframes screen-shake {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  12% { transform: translate3d(-7px, -4px, 0) rotate(-0.8deg); }
+  25% { transform: translate3d(7px, 5px, 0) rotate(0.8deg); }
+  37% { transform: translate3d(-6px, 4px, 0) rotate(-0.6deg); }
+  50% { transform: translate3d(6px, -5px, 0) rotate(0.6deg); }
+  62% { transform: translate3d(-4px, 2px, 0) rotate(-0.4deg); }
+  75% { transform: translate3d(4px, -2px, 0) rotate(0.3deg); }
+  87% { transform: translate3d(-2px, 1px, 0) rotate(0deg); }
+}
+
+@keyframes heavy-shake {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  10% { transform: translate3d(-14px, -10px, 0) rotate(-1.5deg) scale(1.02); }
+  20% { transform: translate3d(14px, 10px, 0) rotate(1.5deg) scale(1.02); }
+  30% { transform: translate3d(-12px, 8px, 0) rotate(-1.2deg); }
+  40% { transform: translate3d(12px, -8px, 0) rotate(1.2deg); }
+  50% { transform: translate3d(-8px, -6px, 0) rotate(-0.8deg); }
+  65% { transform: translate3d(7px, 5px, 0) rotate(0.6deg); }
+  80% { transform: translate3d(-4px, 3px, 0) rotate(-0.3deg); }
+}
+
+@keyframes button-wobble {
+  0%, 100% { transform: rotate(0deg) scale(1); }
+  20% { transform: rotate(-3deg) scale(1.03); }
+  40% { transform: rotate(3deg) scale(0.98); }
+  60% { transform: rotate(-2deg) scale(1.02); }
+  80% { transform: rotate(2deg) scale(0.99); }
+}
+
+@keyframes glitch-jitter {
+  0%, 100% { transform: translate3d(0, 0, 0); filter: hue-rotate(0deg); }
+  20% { transform: translate3d(-3px, 1px, 0); filter: hue-rotate(25deg); }
+  40% { transform: translate3d(3px, -2px, 0); filter: hue-rotate(-25deg); }
+  60% { transform: translate3d(-2px, -1px, 0); }
+  80% { transform: translate3d(2px, 2px, 0); }
+}
+
+@keyframes float-up {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0) scale(0.7) rotate(-8deg);
+  }
+  15% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1.05) rotate(4deg);
+  }
+  85% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--drift-x, 12px), -260px, 0) scale(1.15) rotate(14deg);
+  }
+}
+
+@keyframes toast-pop {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -14px, 0) scale(0.94);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes marquee-drift {
+  0% {
+    transform: translate3d(18%, 0, 0);
+  }
+  50% {
+    transform: translate3d(-18%, 0, 0);
+  }
+  100% {
+    transform: translate3d(18%, 0, 0);
+  }
+}
+
+@keyframes explosion-ring {
+  0% {
+    opacity: 0.95;
+    transform: scale(0.4);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.8);
+  }
+}
+
+@keyframes confetti-fall {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, -20px, 0) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--confetti-x, 20px), 100vh, 0) rotate(540deg);
+  }
+}
+
+.animate-dome-pulse {
+  animation: dome-pulse 2.2s ease-in-out infinite;
+}
+
+.animate-screen-shake {
+  animation: screen-shake 0.45s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+.animate-heavy-shake {
+  animation: heavy-shake 0.52s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+.animate-button-wobble {
+  animation: button-wobble 0.55s ease-in-out infinite;
+}
+
+.animate-glitch {
+  animation: glitch-jitter 0.24s steps(2, end) infinite;
+}
+
+.animate-float-up {
+  animation: float-up 3.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-toast-pop {
+  animation: toast-pop 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-marquee-drift {
+  animation: marquee-drift 3.4s ease-in-out infinite;
+}
+
+.animate-explosion-ring {
+  animation: explosion-ring 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-confetti-fall {
+  animation: confetti-fall var(--confetti-dur, 3.2s) linear forwards;
+}
+
+@keyframes orb-breathe {
+  0%, 100% {
+    transform: scale(0.92);
+    opacity: 0.45;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 0.82;
+  }
+}
+
+@keyframes ambient-drift {
+  0%, 100% {
+    transform: translate3d(-3%, -2%, 0) scale(1);
+    opacity: 0.42;
+  }
+  50% {
+    transform: translate3d(3%, 2%, 0) scale(1.08);
+    opacity: 0.65;
+  }
+}
+
+.animate-orb-breathe {
+  animation: orb-breathe 8s ease-in-out infinite;
+}
+
+.animate-ambient-drift {
+  animation: ambient-drift 16s ease-in-out infinite;
+}
+
+.bg-arcade-grid {
+  background-image:
+    radial-gradient(circle at 50% 45%, rgba(255, 48, 48, 0.12) 0%, rgba(16, 16, 20, 0) 58%),
+    linear-gradient(to right, rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+  background-size: 100% 100%, 40px 40px, 40px 40px;
+}
+
+.hazard-ring {
+  background: repeating-linear-gradient(
+    -45deg,
+    #18181f,
+    #18181f 10px,
+    #facc15 10px,
+    #facc15 20px
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-dome-pulse,
+  .animate-screen-shake,
+  .animate-heavy-shake,
+  .animate-button-wobble,
+  .animate-glitch,
+  .animate-float-up,
+  .animate-marquee-drift,
+  .animate-confetti-fall,
+  .animate-orb-breathe,
+  .animate-ambient-drift {
+    animation: none !important;
+  }
+}

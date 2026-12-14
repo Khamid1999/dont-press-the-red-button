@@ -1,0 +1,6 @@
+{
+  "name": "Don't Press The Red Button",
+  "description": "One rule. 60 seconds. Don't mess it up. Resist psychological tricks, fake popups, and pure internet chaos without pressing the giant red button.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
